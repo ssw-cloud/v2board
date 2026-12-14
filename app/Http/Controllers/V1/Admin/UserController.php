@@ -52,8 +52,8 @@ class UserController extends Controller
                     unset($filters[$k]);
                     continue;
                 }
-                if ($filter['key'] === 'plan_id' && $filter['value'] == 'null') {
-                    $builder->whereNull('plan_id');
+                if (($filter['key'] === 'plan_id' || $filter['key'] === 'allow_new_period') && $filter['value'] == 'null') {
+                    $builder->whereNull($filter['key']);
                     continue;
                 }
                 $builder->where($filter['key'], $filter['condition'], $filter['value']);

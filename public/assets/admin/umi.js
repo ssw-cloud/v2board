@@ -22463,6 +22463,25 @@
                     className: "form-group"
                 }, p.a.createElement("label", {
                     for: "example-text-input-alt"
+                }, "\u63d0\u524d\u5f00\u542f\u4e0b\u4e00\u5468\u671f\u6d41\u91cf"), p.a.createElement(l["a"], {
+                    style: {
+                        width: "100%"
+                    },
+                    value: null === t.allow_new_period || void 0 === t.allow_new_period ? "default" : parseInt(t.allow_new_period),
+                    onChange: e=>this.formChange("allow_new_period", "default" === e ? null : e)
+                }, p.a.createElement(l["a"].Option, {
+                    key: "default",
+                    value: "default"
+                }, "\u8ddf\u968f\u7cfb\u7edf\u8bbe\u7f6e"), p.a.createElement(l["a"].Option, {
+                    key: 1,
+                    value: 1
+                }, "\u5141\u8bb8"), p.a.createElement(l["a"].Option, {
+                    key: 0,
+                    value: 0
+                }, "\u7981\u6b62"))), p.a.createElement("div", {
+                    className: "form-group"
+                }, p.a.createElement("label", {
+                    for: "example-text-input-alt"
                 }, "\u662f\u5426\u7ba1\u7406\u5458"), p.a.createElement("div", null, p.a.createElement(o["a"], {
                     checked: t.is_admin,
                     onChange: e=>this.formChange("is_admin", e ? 1 : 0)

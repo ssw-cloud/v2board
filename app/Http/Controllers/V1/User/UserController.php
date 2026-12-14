@@ -87,16 +87,24 @@ class UserController extends Controller
         ]);
     }
 
-    public function newPeriod(Request $request) 
+    private function isAllowNewPeriod(User $user): int
     {
-        if (!config('v2board.allow_new_period', 0)) {
-            abort(500, __('Renewal is not allowed'));
+        if ($user->allow_new_period !== null) {
+            return (int)$user->allow_new_period ? 1 : 0;
         }
+        return (int)config('v2board.allow_new_period', 0) ? 1 : 0;
+    }
+
+    public function newPeriod(Request $request)
+    {
         DB::beginTransaction();
         try {
             $user = User::find($request->user['id']);
             if (!$user) {
                 abort(500, __('The user does not exist'));
+            }
+            if (!$this->isAllowNewPeriod($user)) {
+                abort(500, __('Renewal is not allowed'));
             }
             if ($user->transfer_enable > $user->u + $user->d) {
                 abort(500, __('You have not used up your traffic, you cannot renew your subscription'));
@@ -322,6 +330,7 @@ class UserController extends Controller
                 'd',
                 'transfer_enable',
                 'device_limit',
+                'allow_new_period',
                 'email',
                 'uuid'
             ])
@@ -348,7 +357,7 @@ class UserController extends Controller
 
         $userService = new UserService();
         $user['reset_day'] = $userService->getResetDay($user);
-        $user['allow_new_period'] = config('v2board.allow_new_period', 0);
+        $user['allow_new_period'] = $this->isAllowNewPeriod($user);
         return response([
             'data' => $user
         ]);
