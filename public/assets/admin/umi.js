@@ -98203,6 +98203,7 @@
                     },
                     yAxis: {
                         type: "category",
+                        triggerEvent: !0,
                         data: []
                     },
                     series: [{
@@ -98215,7 +98216,13 @@
                     n.series[0].data.push(e.total)
                 }
                 ),
-                this.userTodayRankChartObj.setOption(n)
+                this.userTodayRankChartObj.setOption(n),
+                this.userTodayRankChartObj.off("click"),
+                this.userTodayRankChartObj.on("click", e=>{
+                    var t = "yAxis" === e.componentType ? e.value : e.name;
+                    this.jumpToUser(t)
+                }
+                )
             }
             userLastRankChartRender(e) {
                 var t;
@@ -98239,6 +98246,7 @@
                     },
                     yAxis: {
                         type: "category",
+                        triggerEvent: !0,
                         data: []
                     },
                     series: [{
@@ -98251,7 +98259,13 @@
                     n.series[0].data.push(e.total)
                 }
                 ),
-                this.userLastRankChartObj.setOption(n)
+                this.userLastRankChartObj.setOption(n),
+                this.userLastRankChartObj.off("click"),
+                this.userLastRankChartObj.on("click", e=>{
+                    var t = "yAxis" === e.componentType ? e.value : e.name;
+                    this.jumpToUser(t)
+                }
+                )
             }
             chartResize() {
                 this.orderChartObj.resize(),
@@ -98315,6 +98329,16 @@
             }
             componentWillUnmount() {
                 window.removeEventListener("resize", this.chartResize.bind(this))
+            }
+            jumpToUser(e) {
+                e && "null" !== e && (this.props.dispatch({
+                    type: "user/addFilter",
+                    key: "email",
+                    condition: "=",
+                    value: e,
+                    clear: !0
+                }),
+                f.a.push("/user"))
             }
             orderFilter() {
                 this.props.dispatch({
