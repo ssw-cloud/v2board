@@ -96,7 +96,8 @@ class OrderService
                 $plan->speed_limit,
                 (string)$order->period,
                 (int)$order->type,
-                $isSameActiveOneTimePlan
+                $isSameActiveOneTimePlan,
+                $this->user->remarks
             ));
         }
 
@@ -306,13 +307,18 @@ class OrderService
         return true;
     }
 
-    public static function resolveSpeedLimit($currentSpeedLimit, $planSpeedLimit, string $period, int $orderType, bool $isSameActiveOneTimePlan = false)
+    public static function hasLockedSpeedLimit($remarks): bool
+    {
+        return is_string($remarks) && preg_match('/(?<![a-z])limit(?![a-z])/i', $remarks) === 1;
+    }
+
+    public static function resolveSpeedLimit($currentSpeedLimit, $planSpeedLimit, string $period, int $orderType, bool $isSameActiveOneTimePlan = false, $userRemarks = null)
     {
         if ($period === 'reset_price') {
             return $currentSpeedLimit;
         }
 
-        if ($orderType === 2 || $isSameActiveOneTimePlan) {
+        if (self::hasLockedSpeedLimit($userRemarks) || $orderType === 2 || $isSameActiveOneTimePlan) {
             $currentLimit = ($currentSpeedLimit !== null && (int)$currentSpeedLimit > 0)
                 ? (int)$currentSpeedLimit
                 : null;
