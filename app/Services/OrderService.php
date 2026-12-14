@@ -62,6 +62,11 @@ class OrderService
                 abort(500, '开通失败');
             }
         }
+        $isSameActiveOneTimePlan = (string)$order->period === 'onetime_price'
+            && $this->user->plan_id !== null
+            && (int)$this->user->plan_id === (int)$plan->id
+            && $this->user->expired_at === null;
+
         switch ((string)$order->period) {
             case 'onetime_price':
                 $this->buyByOneTime($order, $plan);
@@ -85,7 +90,15 @@ class OrderService
                 break;
         }
 
-        $this->setSpeedLimit($plan->speed_limit);
+        if ((string)$order->period !== 'reset_price') {
+            $this->setSpeedLimit(self::resolveSpeedLimit(
+                $this->user->speed_limit,
+                $plan->speed_limit,
+                (string)$order->period,
+                (int)$order->type,
+                $isSameActiveOneTimePlan
+            ));
+        }
 
         if (!$this->user->save()) {
             DB::rollBack();
@@ -291,6 +304,30 @@ class OrderService
         }
         DB::commit();
         return true;
+    }
+
+    public static function resolveSpeedLimit($currentSpeedLimit, $planSpeedLimit, string $period, int $orderType, bool $isSameActiveOneTimePlan = false)
+    {
+        if ($period === 'reset_price') {
+            return $currentSpeedLimit;
+        }
+
+        if ($orderType === 2 || $isSameActiveOneTimePlan) {
+            $currentLimit = ($currentSpeedLimit !== null && (int)$currentSpeedLimit > 0)
+                ? (int)$currentSpeedLimit
+                : null;
+            $targetLimit = ($planSpeedLimit !== null && (int)$planSpeedLimit > 0)
+                ? (int)$planSpeedLimit
+                : null;
+
+            if ($currentLimit !== null) {
+                return $targetLimit === null ? $currentLimit : min($currentLimit, $targetLimit);
+            }
+
+            return $planSpeedLimit;
+        }
+
+        return $planSpeedLimit;
     }
 
     private function setSpeedLimit($speedLimit)
