@@ -37,6 +37,9 @@ class V2nodeController extends Controller
             'cipher' => 'nullable',
             'up_mbps' => 'nullable|numeric',
             'down_mbps' => 'nullable|numeric',
+            'speed_limit' => 'nullable|integer|min:0',
+            'auto_speed_limit_traffic_gb' => 'nullable|numeric|min:0',
+            'auto_speed_limit_mbps' => 'nullable|integer|min:0',
             'obfs' => 'nullable',
             'obfs_password' => 'nullable',
             'padding_scheme' => 'nullable',
@@ -153,6 +156,19 @@ class V2nodeController extends Controller
             $params['obfs'] = null;
             $params['obfs_password'] = null;
             $params['padding_scheme'] = null;
+            $params['speed_limit'] = ($params['speed_limit'] ?? null) === null || $params['speed_limit'] === ''
+                ? null
+                : (int)$params['speed_limit'];
+            $params['auto_speed_limit_traffic_gb'] = ($params['auto_speed_limit_traffic_gb'] ?? null) === null || $params['auto_speed_limit_traffic_gb'] === ''
+                ? null
+                : round((float)$params['auto_speed_limit_traffic_gb'], 2);
+            $params['auto_speed_limit_mbps'] = ($params['auto_speed_limit_mbps'] ?? null) === null || $params['auto_speed_limit_mbps'] === ''
+                ? null
+                : (int)$params['auto_speed_limit_mbps'];
+        } else {
+            $params['speed_limit'] = null;
+            $params['auto_speed_limit_traffic_gb'] = null;
+            $params['auto_speed_limit_mbps'] = null;
         }
         if (isset($params['tls']) && (int)$params['tls'] === 2) {
             $keyPair = SodiumCompat::crypto_box_keypair();

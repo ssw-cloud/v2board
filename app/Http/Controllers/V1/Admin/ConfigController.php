@@ -131,6 +131,9 @@ class ConfigController extends Controller
                 'server_push_interval' => config('v2board.server_push_interval', 60),
                 'server_node_report_min_traffic' => config('v2board.server_node_report_min_traffic', 0),
                 'server_device_online_min_traffic' => config('v2board.server_device_online_min_traffic', 0),
+                'server_naive_speed_limit' => (int)(config('v2board.server_naive_speed_limit') ?? 0),
+                'server_naive_auto_speed_limit_traffic_gb' => (float)(config('v2board.server_naive_auto_speed_limit_traffic_gb') ?? 0),
+                'server_naive_auto_speed_limit_mbps' => (int)(config('v2board.server_naive_auto_speed_limit_mbps') ?? 0),
                 'device_limit_mode' => config('v2board.device_limit_mode', 0)
             ],
             'email' => [

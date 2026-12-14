@@ -61,6 +61,9 @@ class ConfigSave extends FormRequest
         'device_limit_mode' => 'in:0,1',
         'server_node_report_min_traffic' => 'integer', 
         'server_device_online_min_traffic' => 'integer', 
+        'server_naive_speed_limit' => 'nullable|integer|min:0',
+        'server_naive_auto_speed_limit_traffic_gb' => 'nullable|numeric|min:0',
+        'server_naive_auto_speed_limit_mbps' => 'nullable|integer|min:0',
         // frontend
         'frontend_theme' => '',
         'frontend_theme_sidebar' => 'nullable|in:dark,light',

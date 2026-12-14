@@ -6292,6 +6292,46 @@
                     placeholder: "\u8bf7\u8f93\u5165",
                     defaultValue: u.server_device_online_min_traffic,
                     onChange: e=>this.set("server", "server_device_online_min_traffic", e.target.value)
+                }))), f.a.createElement("div", {
+                    className: ""
+                }, f.a.createElement(m, {
+                    title: "Naive \u9ed8\u8ba4\u5355\u7528\u6237\u6700\u5927\u901f\u7387",
+                    description: "Naive \u8282\u70b9\u672a\u5355\u72ec\u914d\u7f6e\u65f6\u751f\u6548\uff0c\u4efb\u610f\u7528\u6237\u4e0d\u8d85\u8fc7\u8be5\u901f\u7387\uff08\u7528\u6237\u81ea\u8eab\u9650\u901f\u66f4\u4f4e\u5219\u4ee5\u7528\u6237\u4e3a\u51c6\uff0c0 \u8868\u793a\u4e0d\u9650\u901f\uff09"
+                }, f.a.createElement(a["a"], {
+                    addonAfter: "Mbps",
+                    size: "large",
+                    type: "number",
+                    min: 0,
+                    placeholder: "0 \u8868\u793a\u4e0d\u9650\u901f",
+                    defaultValue: u.server_naive_speed_limit,
+                    onChange: e=>this.set("server", "server_naive_speed_limit", e.target.value === "" ? 0 : e.target.value)
+                }))), f.a.createElement("div", {
+                    className: ""
+                }, f.a.createElement(m, {
+                    title: "Naive \u9ed8\u8ba4\u6bcf\u65e5\u81ea\u52a8\u9650\u901f\u6d41\u91cf\u9608\u503c",
+                    description: "\u5355\u7528\u6237\u5f53\u5929\u5728\u5355\u8282\u70b9\u7d2f\u8ba1\u6d41\u91cf\u8d85\u8fc7\u8be5\u9608\u503c\u540e\u81ea\u52a8\u9650\u901f\uff0c\u5317\u4eac\u65f6\u95f4\u6b21\u65e5 0 \u70b9\u6e05\u96f6\u6062\u590d\uff080 \u8868\u793a\u5173\u95ed\uff09"
+                }, f.a.createElement(a["a"], {
+                    addonAfter: "GB",
+                    size: "large",
+                    type: "number",
+                    min: 0,
+                    step: "0.01",
+                    placeholder: "0 \u8868\u793a\u5173\u95ed",
+                    defaultValue: u.server_naive_auto_speed_limit_traffic_gb,
+                    onChange: e=>this.set("server", "server_naive_auto_speed_limit_traffic_gb", e.target.value === "" ? 0 : e.target.value)
+                }))), f.a.createElement("div", {
+                    className: ""
+                }, f.a.createElement(m, {
+                    title: "Naive \u9ed8\u8ba4\u81ea\u52a8\u9650\u901f\u76ee\u6807\u901f\u7387",
+                    description: "\u89e6\u53d1\u6bcf\u65e5\u81ea\u52a8\u9650\u901f\u540e\u9650\u5236\u5230\u7684\u6700\u9ad8\u901f\u7387\uff080 \u8868\u793a\u5173\u95ed\uff09"
+                }, f.a.createElement(a["a"], {
+                    addonAfter: "Mbps",
+                    size: "large",
+                    type: "number",
+                    min: 0,
+                    placeholder: "0 \u8868\u793a\u5173\u95ed",
+                    defaultValue: u.server_naive_auto_speed_limit_mbps,
+                    onChange: e=>this.set("server", "server_naive_auto_speed_limit_mbps", e.target.value === "" ? 0 : e.target.value)
                 }))), f.a.createElement(m, {
                     title: "\u5168\u5c40\u8bbe\u5907\u6570\u9650\u5236\u91c7\u7528\u5bbd\u677e\u6a21\u5f0f",
                     description: "\u5f00\u542f\u540e\u540c\u4e00IP\u5730\u5740\u4f7f\u7528\u591a\u4e2a\u8282\u70b9\u53ea\u7edf\u8ba1\u4e3a\u4e00\u4e2a\u8bbe\u5907"
@@ -106613,7 +106653,39 @@
                     value: "tcp"
                 }, "TCP"), y.a.createElement(N["a"].Option, {
                     value: "udp"
-                }, "UDP")))), e.protocol == "sudoku" && y.a.createElement("div", {
+                }, "UDP")))), e.protocol == "naive" && y.a.createElement("div", null, y.a.createElement("div", {
+                    className: "row"
+                }, y.a.createElement("div", {
+                    className: "form-group col-md-12 col-xs-12"
+                }, y.a.createElement("label", null, "\u8282\u70b9\u5355\u7528\u6237\u6700\u5927\u901f\u7387"), y.a.createElement(s["a"], {
+                    addonAfter: "Mbps",
+                    type: "number",
+                    min: 0,
+                    placeholder: "\u7559\u7a7a\u7ee7\u627f\u670d\u52a1\u7aef\u9ed8\u8ba4\u503c\uff0c\u586b0\u4e0d\u9650\u901f",
+                    value: e.speed_limit === null || e.speed_limit === void 0 ? "" : e.speed_limit,
+                    onChange: e=>this.formChange("speed_limit", e.target.value === "" ? null : e.target.value)
+                }))), y.a.createElement("div", {
+                    className: "row"
+                }, y.a.createElement("div", {
+                    className: "form-group col-md-6 col-xs-12"
+                }, y.a.createElement("label", null, "\u6bcf\u65e5\u81ea\u52a8\u9650\u901f\u6d41\u91cf\u9608\u503c"), y.a.createElement(s["a"], {
+                    addonAfter: "GB",
+                    type: "number",
+                    min: 0,
+                    step: "0.01",
+                    placeholder: "\u7559\u7a7a\u7ee7\u627f\u9ed8\u8ba4\u503c\uff0c\u586b0\u5173\u95ed\uff08\u5317\u4eac\u65f6\u95f40\u70b9\u91cd\u7f6e\uff09",
+                    value: e.auto_speed_limit_traffic_gb === null || e.auto_speed_limit_traffic_gb === void 0 ? "" : e.auto_speed_limit_traffic_gb,
+                    onChange: e=>this.formChange("auto_speed_limit_traffic_gb", e.target.value === "" ? null : e.target.value)
+                })), y.a.createElement("div", {
+                    className: "form-group col-md-6 col-xs-12"
+                }, y.a.createElement("label", null, "\u89e6\u53d1\u81ea\u52a8\u9650\u901f\u76ee\u6807\u901f\u7387"), y.a.createElement(s["a"], {
+                    addonAfter: "Mbps",
+                    type: "number",
+                    min: 0,
+                    placeholder: "\u7559\u7a7a\u7ee7\u627f\u9ed8\u8ba4\u503c\uff0c\u586b0\u5173\u95ed",
+                    value: e.auto_speed_limit_mbps === null || e.auto_speed_limit_mbps === void 0 ? "" : e.auto_speed_limit_mbps,
+                    onChange: e=>this.formChange("auto_speed_limit_mbps", e.target.value === "" ? null : e.target.value)
+                })))), e.protocol == "sudoku" && y.a.createElement("div", {
                     className: "row"
                 }, y.a.createElement("div", {
                     className: "form-group col-md-12 col-xs-12"

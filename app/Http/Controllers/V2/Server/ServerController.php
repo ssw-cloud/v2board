@@ -95,6 +95,24 @@ class ServerController extends Controller
             'device_online_min_traffic' => (int)config('v2board.server_device_online_min_traffic', 0)
         ];
 
+        if ($this->nodeInfo->protocol === 'naive') {
+            $speedLimit = $this->nodeInfo->speed_limit !== null
+                ? (int)$this->nodeInfo->speed_limit
+                : (int)(config('v2board.server_naive_speed_limit') ?? 0);
+            $autoTrafficGB = $this->nodeInfo->auto_speed_limit_traffic_gb !== null
+                ? (float)$this->nodeInfo->auto_speed_limit_traffic_gb
+                : (float)(config('v2board.server_naive_auto_speed_limit_traffic_gb') ?? 0);
+            $autoSpeedMbps = $this->nodeInfo->auto_speed_limit_mbps !== null
+                ? (int)$this->nodeInfo->auto_speed_limit_mbps
+                : (int)(config('v2board.server_naive_auto_speed_limit_mbps') ?? 0);
+
+            $response['speed_limit'] = max(0, $speedLimit);
+            $response['auto_speed_limit'] = [
+                'traffic_gb' => max(0.0, round($autoTrafficGB, 2)),
+                'speed_limit' => max(0, $autoSpeedMbps),
+            ];
+        }
+
         if ($this->nodeInfo['route_id']) {
             $response['routes'] = $this->serverService->getRoutes($this->nodeInfo['route_id']);
         }

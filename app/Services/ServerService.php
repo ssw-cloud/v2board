@@ -220,7 +220,12 @@ class ServerService
                 }
             }
             $server = $v2node[$key]->toArray();
-            unset($server['trusted_x_forwarded_for']);
+            unset(
+                $server['trusted_x_forwarded_for'],
+                $server['speed_limit'],
+                $server['auto_speed_limit_traffic_gb'],
+                $server['auto_speed_limit_mbps']
+            );
             $servers[] = $server;
         }
         return $servers;

@@ -862,3 +862,8 @@ ADD `trusted_x_forwarded_for` varchar(255) COLLATE 'utf8mb4_general_ci' NULL COM
 
 ALTER TABLE `v2_user`
 ADD `allow_new_period` tinyint(1) DEFAULT NULL AFTER `auto_renewal`;
+
+ALTER TABLE `v2_server_v2node`
+ADD `speed_limit` int(11) DEFAULT NULL COMMENT 'Naive节点单用户最大速率(Mbps)' AFTER `down_mbps`,
+ADD `auto_speed_limit_traffic_gb` decimal(10,2) DEFAULT NULL COMMENT 'Naive单用户当日自动限速流量阈值(GB)' AFTER `speed_limit`,
+ADD `auto_speed_limit_mbps` int(11) DEFAULT NULL COMMENT 'Naive单用户触发自动限速后的速率(Mbps)' AFTER `auto_speed_limit_traffic_gb`;

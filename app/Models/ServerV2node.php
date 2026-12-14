@@ -20,5 +20,8 @@ class ServerV2node extends Model
         'trusted_x_forwarded_for' => 'array',
         'encryption_settings' => 'array',
         'padding_scheme' => 'array',
+        'speed_limit' => 'integer',
+        'auto_speed_limit_traffic_gb' => 'float',
+        'auto_speed_limit_mbps' => 'integer',
     ];
 }
