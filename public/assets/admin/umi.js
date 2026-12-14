@@ -98219,8 +98219,7 @@
                 this.userTodayRankChartObj.setOption(n),
                 this.userTodayRankChartObj.off("click"),
                 this.userTodayRankChartObj.on("click", e=>{
-                    var t = "yAxis" === e.componentType ? e.value : e.name;
-                    this.jumpToUser(t)
+                    "yAxis" === e.componentType && this.jumpToUser(e.value)
                 }
                 )
             }
@@ -98262,8 +98261,7 @@
                 this.userLastRankChartObj.setOption(n),
                 this.userLastRankChartObj.off("click"),
                 this.userLastRankChartObj.on("click", e=>{
-                    var t = "yAxis" === e.componentType ? e.value : e.name;
-                    this.jumpToUser(t)
+                    "yAxis" === e.componentType && this.jumpToUser(e.value)
                 }
                 )
             }
